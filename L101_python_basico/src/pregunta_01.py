@@ -7,5 +7,14 @@ def pregunta_01():
 
         214
     """
+    import gzip
 
-    raise NotImplementedError
+    suma = 0
+
+    with gzip.open("data/data.csv.gz", "rt") as archivo:
+
+        for linea in archivo:
+            columnas = linea.split('\t')
+            suma += int(columnas[1])
+
+    return suma
