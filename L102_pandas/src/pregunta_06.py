@@ -9,4 +9,8 @@ def pregunta_06():
         ["A", "B", "C", "D", "E", "F", "G"]
     """
 
-    raise NotImplementedError
+    import pandas as pd
+
+    df = pd.read_csv("data/tbl1.tsv", sep="\t")
+
+    return sorted(df["c4"].str.upper().unique())
